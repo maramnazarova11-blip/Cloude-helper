@@ -1,0 +1,224 @@
+<title>Kuchli men</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and encouraging
+   IDEA a 21-day challenge card you carry in your bag: one ring, one task, small daily ticks
+   PICTURE large 21-segment progress ring, segments fill as days are done
+   COLOUR blush ground, raspberry main, soft pink fields, gold for "today"
+   TYPE Unbounded display + Manrope text
+   LAYOUT laptop: ring card left, today+habits right, path and friends below; phone: title, ring, task, habits */
+:root{color-scheme:light dark;--bg:light-dark(#fff4f0,#1d0f14);--card:light-dark(#ffffff,#2a171e);--ink:light-dark(#2a1018,#fbe9ee);--mute:light-dark(#76545e,#c9a7b1);--line:light-dark(#f1d6dc,#43293300);--main:light-dark(#c2185b,#ff5c93);--on:light-dark(#ffffff,#2a0d17);--soft:light-dark(#ffe1e9,#45192a);--gold:light-dark(#d98e00,#ffc845);--track:light-dark(#f6dfe5,#3a222b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-block:20px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font:800 clamp(30px,6vw,44px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em;margin:0;color:var(--main)}
+.sub{margin:6px 0 0;color:var(--mute)}
+h2{font:600 19px/1.2 Unbounded,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.lang button{padding:8px 14px;border-radius:999px;font-weight:800;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--main);color:var(--on)}
+.demo{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.full{grid-column:1/-1}}
+.card{background:var(--card);border-radius:24px;padding:20px;border:1px solid var(--line)}
+.ringcard{display:flex;flex-direction:column;align-items:center;gap:14px}
+#ring{width:min(100%,340px);aspect-ratio:1;display:block}
+#ring path{cursor:pointer;transition:stroke .3s}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.stat{background:var(--soft);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:800 28px/1 Unbounded,sans-serif;color:var(--main)}
+.stat span{font-size:14px;color:var(--mute)}
+.right{display:grid;gap:16px;align-content:start}
+.task{background:var(--main);color:var(--on);border:0}
+.task .lbl{font-weight:800;opacity:.85;font-size:14px}
+.task p{font:600 clamp(20px,3vw,26px)/1.25 Unbounded,sans-serif;margin:8px 0 18px;letter-spacing:-.01em}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;background:var(--main);color:var(--on)}
+.task .btn{background:var(--on);color:var(--main)}
+.task .btn.ghost,.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{margin:12px 0 0;font-weight:600}
+.habit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--track)}
+.habit:first-of-type{border-top:0}
+.drops{display:flex;gap:4px;flex-wrap:wrap}
+.drop{width:28px;height:34px;display:grid;place-items:center}
+.drop svg{width:20px;height:26px}
+.tog{width:56px;height:32px;border-radius:999px;background:var(--track);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--card);transition:left .2s}
+.tog[aria-pressed=true]{background:var(--main)}
+.tog[aria-pressed=true]::after{left:28px}
+textarea{width:100%;min-height:84px;font:16px/1.4 Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--track);border-radius:14px;padding:10px 12px;resize:vertical}
+.path{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:1;border-radius:14px;background:var(--track);display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--mute);max-height:76px}
+.cell.done{background:var(--main);color:var(--on)}
+.cell.miss{background:transparent;border:2px dashed var(--track)}
+.cell.today{box-shadow:inset 0 0 0 3px var(--gold);color:var(--ink)}
+.cell.sel{outline:3px solid var(--ink);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.friend{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--on);background:var(--main)}
+.bar{height:8px;border-radius:9px;background:var(--track);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--main);border-radius:9px}
+.cheer{min-height:40px;padding:0 14px;border-radius:999px;background:var(--soft);font-weight:800;font-size:14px;white-space:nowrap}
+.cheer[aria-pressed=true]{background:var(--gold);color:#2a1018}
+.note{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.prem{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:var(--bg);border:0}
+.prem h2{color:var(--gold);margin-bottom:6px}
+.prem p{margin:0;max-width:52ch}
+.price{font:800 22px/1 Unbounded,sans-serif;white-space:nowrap}
+.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.path{gap:5px}.cell{border-radius:10px;font-size:13px}.card{padding:16px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div><h1 id="t-app">Kuchli men</h1><p class="sub" id="t-sub"></p></div>
+    <div class="lang" role="group" aria-label="Til / Язык"><button id="l-uz">O'zb</button><button id="l-ru">Рус</button></div>
+  </header>
+
+  <div class="demo" id="demo" hidden><span id="t-demo"></span><button class="btn" id="b-start"></button></div>
+
+  <div class="grid">
+    <section class="card ringcard" aria-label="progress">
+      <svg id="ring" viewBox="0 0 200 200" role="img"></svg>
+      <div class="stats">
+        <div class="stat"><b id="s-streak">0</b><span id="t-streak"></span></div>
+        <div class="stat"><b id="s-done">0</b><span id="t-donec"></span></div>
+      </div>
+    </section>
+
+    <div class="right">
+      <section class="card task">
+        <div class="lbl" id="t-dayl"></div>
+        <p id="task"></p>
+        <button class="btn" id="b-done"></button>
+        <div class="msg" id="msg" hidden></div>
+      </section>
+
+      <section class="card">
+        <h2 id="t-habits"></h2>
+        <div class="habit"><span id="t-water"></span><div class="drops" id="drops"></div></div>
+        <div class="habit"><span id="t-move"></span><button class="tog" data-h="m"></button></div>
+        <div class="habit"><span id="t-sleep"></span><button class="tog" data-h="s"></button></div>
+        <div class="habit"><label for="gnote" id="t-grat"></label><button class="tog" data-h="g"></button></div>
+        <textarea id="gnote"></textarea>
+      </section>
+    </div>
+
+    <section class="card full">
+      <h2 id="t-path"></h2>
+      <div class="path" id="path"></div>
+      <div class="legend"><span><i style="background:var(--main)"></i><span id="t-lg1"></span></span><span><i style="box-shadow:inset 0 0 0 2px var(--gold)"></i><span id="t-lg2"></span></span><span><i style="border:2px dashed var(--track)"></i><span id="t-lg3"></span></span></div>
+    </section>
+
+    <section class="card">
+      <h2 id="t-friends"></h2>
+      <p class="note" id="t-fsub"></p>
+      <div id="friends"></div>
+    </section>
+
+    <section class="card prem">
+      <div><h2 id="t-premt"></h2><p id="t-prem"></p></div>
+      <div><div class="price" id="t-price"></div><p class="note" style="color:inherit;opacity:.7" id="t-soon"></p></div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <button class="btn ghost" id="b-reset"></button>
+    <span id="confirm" hidden><span id="t-sure"></span> <button class="btn" id="b-yes"></button> <button class="btn ghost" id="b-no"></button></span>
+  </div>
+</div>
+
+<script>
+{
+const TASKS={
+uz:["8 stakan suv ich","Minnatdor bo'lgan 3 narsani yozib qo'y","Telefonsiz 20 daqiqa sayr qil","Ko'zguga qarab o'zingga 3 ta iliq so'z ayt","Soat 23:00 dan oldin uxla","10 daqiqa cho'zilish mashqini qil","Bitta tokcha yoki tortmani tartibga keltir","Eng katta orzuingni qog'ozga yoz","Sog'ingan odamingga qo'ng'iroq qil","Bir kunni shirinliksiz o'tkaz","Kitobdan 10 bet o'qi","O'zing uchun yoqimli bir narsa qil","30 marta o'tirib-tur","Bir yildan keyingi o'zingga xat yoz","Bir soat ijtimoiy tarmoqlarsiz yasha","Yaqin odamingni chin dildan maqta","Foydali nonushta tayyorla","O'zingning 5 ta kuchli tomoningni yoz","Istamagan narsangga xotirjam «yo'q» de","O'zingni rasmga ol va yoqqan tomoningni top","Xulosa qil: 21 kunda qanday o'zgarding?"],
+ru:["Выпей 8 стаканов воды","Запиши 3 вещи, за которые благодарна","Погуляй 20 минут без телефона","Скажи себе в зеркало 3 тёплых слова","Ляг спать до 23:00","Сделай 10 минут растяжки","Разбери одну полку или ящик","Запиши на бумаге свою самую большую мечту","Позвони человеку, по которому скучаешь","Проживи один день без сладкого","Прочитай 10 страниц книги","Сделай что-то приятное для себя","Сделай 30 приседаний","Напиши письмо себе через год","Проведи час без соцсетей","Искренне похвали близкого человека","Приготовь полезный завтрак","Запиши 5 своих сильных сторон","Спокойно скажи «нет» тому, чего не хочешь","Сфотографируй себя и найди, что тебе нравится","Подведи итог: какой ты стала за 21 день?"]};
+const T={
+uz:{sub:"21 kunlik marafon: har kuni bitta kichik qadam",demo:"Bu namunaviy ma'lumotlar. O'z marafoningni noldan boshla.",start:"Boshlash",streak:"kun ketma-ket",donec:"vazifa bajarildi",dayl:n=>n+"-kun vazifasi",dayc:"kun",done:"Bajardim",undo:"Bekor qilish",ok:"Zo'r! Bugun sen o'zingni yengding.",future:"Bu kun hali oldinda. Sabr qil!",fin:"Marafon tugadi! Sen 21 kunni bosib o'tding.",habits:"Kundalik odatlar",water:"Suv",move:"Harakat",sleep:"23:00 gacha uyqu",grat:"Minnatdorlik",ph:"Bugun nimaga minnatdorsan? Masalan: onamning qo'ng'irog'i, quyoshli kun",path:"21 kunlik yo'l",lg1:"Bajarildi",lg2:"Bugun",lg3:"O'tkazib yuborildi",friends:"Dugonalar",fsub:"Namuna. Keyingi versiyada dugonalaring bir-birining natijasini ko'radi.",cheer:"Qo'llash",cheered:"♥ Ofarin",premt:"Kuchli men Premium",prem:"Yangi marafonlar, dugonalar guruhi va Maryam bilan jonli efirlar.",price:"25 000 so'm / oy",soon:"Tez orada",reset:"Noldan boshlash",sure:"Aniqmi? Barcha natijalar o'chadi.",yes:"Ha, o'chirish",no:"Yo'q"},
+ru:{sub:"Марафон на 21 день: каждый день один маленький шаг",demo:"Это пример с заполненными днями. Начни свой марафон с нуля.",start:"Начать",streak:"",donec:"заданий выполнено",dayl:n=>"Задание дня "+n,dayc:"день",done:"Я сделала",undo:"Отменить",ok:"Умница! Сегодня ты стала сильнее.",future:"Этот день ещё впереди. Терпение!",fin:"Марафон пройден! Ты прошла все 21 день.",habits:"Привычки на каждый день",water:"Вода",move:"Движение",sleep:"Сон до 23:00",grat:"Благодарность",ph:"За что ты сегодня благодарна? Например: звонок мамы, солнечный день",path:"Путь из 21 дня",lg1:"Выполнено",lg2:"Сегодня",lg3:"Пропущено",friends:"Подруги",fsub:"Пример. В следующей версии подруги будут видеть прогресс друг друга.",cheer:"Поддержать",cheered:"♥ Умница",premt:"Kuchli men Premium",prem:"Новые марафоны, группа подруг и живые эфиры с Марьям.",price:"25 000 сум / мес",soon:"Скоро",reset:"Начать с нуля",sure:"Точно? Весь прогресс удалится.",yes:"Да, удалить",no:"Нет"}};
+const FRIENDS=[["Dilnoza",9],["Malika",6],["Sevara",12],["Nilufar",3]];
+const K="kuchliMen.v1",DAY=864e5,N=21;
+const $=id=>document.getElementById(id);
+const midnight=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const demo=()=>({demo:true,lang:"uz",start:midnight()-5*DAY,done:{1:1,2:1,4:1,5:1},hab:{1:{w:8,m:1,g:1,s:1},2:{w:6,m:1,g:1},3:{w:3},4:{w:8,m:1,g:1,s:1},5:{w:7,g:1,s:1},6:{w:3,m:1}},notes:{5:"Onamning qo'ng'irog'i va quyoshli kun"},cheer:{}});
+let S;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.start)S=demo();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const cur=()=>Math.max(1,Math.floor((midnight()-S.start)/DAY)+1);
+let sel=Math.min(cur(),N);
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+function streak(){const c=Math.min(cur(),N);let d=S.done[c]?c:c-1,n=0;while(d>=1&&S.done[d]){n++;d--}return n}
+function state(i){const c=cur();if(S.done[i])return"done";if(i===c)return"today";if(i<c)return"miss";return"future"}
+
+function ring(t){
+  const cx=100,cy=100,r=82,step=360/N,pt=a=>{const rad=(a-90)*Math.PI/180;return(cx+r*Math.cos(rad)).toFixed(2)+" "+(cy+r*Math.sin(rad)).toFixed(2)};
+  let s="";
+  for(let i=1;i<=N;i++){
+    const a0=(i-1)*step+2.2,a1=i*step-2.2,st=state(i);
+    const col=st=="done"?"var(--main)":st=="today"?"var(--gold)":"var(--track)";
+    s+=`<path d="M ${pt(a0)} A ${r} ${r} 0 0 1 ${pt(a1)}" fill="none" stroke="${col}" stroke-width="${i===sel?20:15}" stroke-linecap="round" data-d="${i}"><title>${i}</title></path>`;
+  }
+  s+=`<text x="100" y="104" text-anchor="middle" style="font:800 54px Unbounded,sans-serif;fill:var(--ink)">${sel}</text>`;
+  s+=`<text x="100" y="132" text-anchor="middle" style="font:600 13px Manrope,sans-serif;fill:var(--mute)">${t.dayc} / ${N}</text>`;
+  $("ring").innerHTML=s;
+}
+
+function render(){
+  const L=S.lang,t=T[L];
+  document.documentElement.lang=L;
+  $("l-uz").setAttribute("aria-pressed",L=="uz");$("l-ru").setAttribute("aria-pressed",L=="ru");
+  for(const k of["sub","demo","start","habits","water","move","sleep","grat","path","lg1","lg2","lg3","friends","fsub","premt","prem","price","soon","reset","sure","yes","no","donec"]){const el=$("t-"+k)||$("b-"+k);if(el)el.textContent=t[k]}
+  $("b-start").textContent=t.start;$("b-reset").textContent=t.reset;$("b-yes").textContent=t.yes;$("b-no").textContent=t.no;
+  $("demo").hidden=!S.demo;
+  const sk=streak();
+  $("s-streak").textContent=sk;
+  $("t-streak").textContent=L=="ru"?plural(sk,"день подряд","дня подряд","дней подряд"):t.streak;
+  $("s-done").textContent=Object.keys(S.done).length;
+  ring(t);
+  const st=state(sel),fin=cur()>N&&sel===N;
+  $("t-dayl").textContent=t.dayl(sel);
+  $("task").textContent=TASKS[L][sel-1];
+  const b=$("b-done");
+  b.disabled=st=="future";
+  b.textContent=S.done[sel]?t.undo:t.done;
+  b.classList.toggle("ghost",!!S.done[sel]);
+  const m=$("msg");
+  m.hidden=!(S.done[sel]||st=="future"||fin);
+  m.textContent=st=="future"?t.future:fin&&S.done[N]?t.fin:t.ok;
+  const h=S.hab[sel]||{};
+  $("drops").innerHTML=Array.from({length:8},(_,i)=>`<button class="drop" data-w="${i+1}" aria-label="${i+1}"><svg viewBox="0 0 20 26"><path d="M10 1C10 1 2 11 2 17a8 8 0 0 0 16 0C18 11 10 1 10 1z" fill="${i<(h.w||0)?"var(--main)":"var(--track)"}"/></svg></button>`).join("");
+  document.querySelectorAll(".tog").forEach(el=>{el.setAttribute("aria-pressed",!!h[el.dataset.h]);el.setAttribute("aria-label",el.closest(".habit").textContent.trim())});
+  const g=$("gnote");g.placeholder=t.ph;if(document.activeElement!==g)g.value=S.notes[sel]||"";
+  $("path").innerHTML=Array.from({length:N},(_,i)=>{const d=i+1,c=state(d);return`<button class="cell ${c}${d===sel?" sel":""}" data-d="${d}">${c=="done"?"✓":d}</button>`}).join("");
+  $("friends").innerHTML=FRIENDS.map(([n,d])=>`<div class="friend"><div class="av">${n[0]}</div><div><b>${n}</b> <span class="note">${d}/${N}</span><div class="bar"><i style="width:${d/N*100}%"></i></div></div><button class="cheer" data-f="${n}" aria-pressed="${!!S.cheer[n]}">${S.cheer[n]?t.cheered:t.cheer}</button></div>`).join("");
+}
+
+const pick=d=>{sel=+d;render()};
+const hab=()=>S.hab[sel]||(S.hab[sel]={});
+$("ring").addEventListener("click",e=>{const d=e.target.closest("path")?.dataset.d;if(d)pick(d)});
+$("path").addEventListener("click",e=>{const c=e.target.closest(".cell");if(c)pick(c.dataset.d)});
+$("drops").addEventListener("click",e=>{const w=e.target.closest(".drop");if(!w)return;const h=hab(),v=+w.dataset.w;h.w=h.w===v?v-1:v;save();render()});
+document.querySelectorAll(".tog").forEach(el=>el.addEventListener("click",()=>{const h=hab();h[el.dataset.h]=h[el.dataset.h]?0:1;save();render()}));
+$("gnote").addEventListener("input",e=>{S.notes[sel]=e.target.value;save()});
+$("b-done").addEventListener("click",()=>{if(S.done[sel])delete S.done[sel];else S.done[sel]=1;save();render()});
+$("friends").addEventListener("click",e=>{const b=e.target.closest(".cheer");if(!b)return;S.cheer[b.dataset.f]=!S.cheer[b.dataset.f];save();render()});
+$("l-uz").addEventListener("click",()=>{S.lang="uz";save();render()});
+$("l-ru").addEventListener("click",()=>{S.lang="ru";save();render()});
+const fresh=()=>{S={demo:false,lang:S.lang,start:midnight(),done:{},hab:{},notes:{},cheer:{}};sel=1;save();$("confirm").hidden=true;render()};
+$("b-start").addEventListener("click",fresh);
+$("b-reset").addEventListener("click",()=>{$("confirm").hidden=false});
+$("b-no").addEventListener("click",()=>{$("confirm").hidden=true});
+$("b-yes").addEventListener("click",fresh);
+render();
+}
+</script>

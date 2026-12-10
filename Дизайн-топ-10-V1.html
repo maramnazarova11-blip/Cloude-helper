@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дизайн New Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Идея: мягкие карточки в палитре New Me (зелёный рост, золото цели, лаванда внутреннее), экраны-главы по скроллу */
+:root{--bg:#faf7f0;--card:#ffffff;--ink:#1f2a24;--mute:#66726b;--grow:#2f9e6a;--grow-soft:#e3f4ea;--gold:#d99a10;--gold-soft:#fbf0d2;--mind:#7d69cc;--mind-soft:#ece8fa;--line:#e8e2d4;--sh:0 10px 30px rgba(31,42,36,.08);--ease:cubic-bezier(.2,.8,.2,1);--head:'Unbounded','Onest',sans-serif;--body:'Onest',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14191a;--card:#1e2527;--ink:#eef3ef;--mute:#9db0a5;--grow:#4cc58b;--grow-soft:#1d3a2c;--gold:#f0b73a;--gold-soft:#3b3015;--mind:#a898ee;--mind-soft:#2a2547;--line:#2c3638;--sh:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14191a;--card:#1e2527;--ink:#eef3ef;--mute:#9db0a5;--grow:#4cc58b;--grow-soft:#1d3a2c;--gold:#f0b73a;--gold-soft:#3b3015;--mind:#a898ee;--mind-soft:#2a2547;--line:#2c3638;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+section{max-width:1040px;margin:0 auto;padding:56px 20px}
+h1,h2{font-family:var(--head);line-height:1.1;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,6vw,3.6rem)}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);margin-bottom:8px}
+.lead{color:var(--mute);margin:12px 0 28px;max-width:56ch}
+.chip{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--grow-soft);color:var(--grow);font-weight:700;font-size:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--sh)}
+.card h3{font-size:18px;margin:6px 0 4px}
+.card p{font-size:15px;color:var(--mute)}
+.ico{font-size:30px}
+.tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--gold-soft);color:var(--gold)}
+.steal{margin-top:10px;font-size:15px;color:var(--ink);padding-top:10px;border-top:1px dashed var(--line)}
+.steal b{color:var(--grow)}
+.rise{opacity:0;transform:translateY(18px);animation:rise .6s var(--ease) forwards;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.road{display:grid;gap:12px;counter-reset:s}
+.step{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);background:var(--grow);color:#fff;font-weight:700}
+.step small{margin-left:auto;color:var(--gold);font-weight:700;white-space:nowrap}
+.rings{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.skills{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cmd{font-family:ui-monospace,Consolas,monospace;background:var(--mind-soft);color:var(--mind);padding:3px 10px;border-radius:10px;font-weight:700;font-size:15px}
+.next{background:var(--grow);color:#fff;border-radius:28px;padding:32px 24px;text-align:center}
+.next h2{color:#fff}
+.next p{opacity:.92;margin-top:8px}
+.demo{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:16px;padding:14px 22px;font:700 16px var(--body);background:var(--grow);color:#fff;cursor:pointer;transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sprout{display:inline-block;font-size:44px;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<section>
+  <span class="chip">🎨 Разбор дизайна</span>
+  <h1 style="margin-top:14px">New Me, но как у топов</h1>
+  <p class="lead">Разобрали 10 приложений, к которым возвращаются каждый день. Взяли самое сильное и разложили по шагам для New Me.</p>
+  <div class="rings">
+    <svg viewBox="0 0 100 100" width="120" height="120" aria-label="Три кольца дня">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="var(--grow-soft)" stroke-width="9"/>
+      <circle cx="50" cy="50" r="32" fill="none" stroke="var(--gold-soft)" stroke-width="9"/>
+      <circle cx="50" cy="50" r="22" fill="none" stroke="var(--mind-soft)" stroke-width="9"/>
+      <circle id="r1" cx="50" cy="50" r="42" fill="none" stroke="var(--grow)" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1.2s var(--ease)"/>
+      <circle id="r2" cx="50" cy="50" r="32" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1.2s .2s var(--ease)"/>
+      <circle id="r3" cx="50" cy="50" r="22" fill="none" stroke="var(--mind)" stroke-width="9" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="138" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1.2s .4s var(--ease)"/>
+    </svg>
+    <div>
+      <div style="font-family:var(--head);font-size:22px"><span class="sprout">🌱</span> серия 12</div>
+      <p style="color:var(--mute);font-size:15px">Так «Сегодня» будет выглядеть с кольцами и ростком</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🏆 Топ-10 и что берём</h2>
+  <p class="lead">У каждого берём один приём, не оформление целиком.</p>
+  <div class="grid" id="apps"></div>
+</section>
+
+<section>
+  <h2>🚀 Что внедряем, по порядку</h2>
+  <p class="lead">Сначала то, что быстрее всего меняет ощущение от приложения.</p>
+  <div class="road">
+    <div class="step rise" style="--i:0"><div><b>Награда после отчёта дня</b><br><span style="color:var(--mute);font-size:15px">конфетти, вибрация, тёплая фраза наставника</span></div><small>1 час</small></div>
+    <div class="step rise" style="--i:1"><div><b>Серия дней с росточком</b><br><span style="color:var(--mute);font-size:15px">растёт: 🌱 → 🌿 → 🪴 → 🌸 → 🌳</span></div><small>2 часа</small></div>
+    <div class="step rise" style="--i:2"><div><b>Три кольца дня</b><br><span style="color:var(--mute);font-size:15px">привычки · отчёт · тренировка</span></div><small>2–3 часа</small></div>
+    <div class="step rise" style="--i:3"><div><b>Дорожка 21 дня</b><br><span style="color:var(--mute);font-size:15px">кружки, сегодняшний пульсирует, сундучок каждые 7 дней</span></div><small>2 часа</small></div>
+    <div class="step rise" style="--i:4"><div><b>Итог уровня как сторис</b><br><span style="color:var(--mute);font-size:15px">цифры, фото до/после, «поделиться» = бесплатный рилс</span></div><small>полдня</small></div>
+    <div class="step rise" style="--i:5"><div><b>Онбординг по одному вопросу</b><br><span style="color:var(--mute);font-size:15px">имя → цель → минуты в день → готово</span></div><small>полдня</small></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <b>Проба прямо здесь:</b>
+    <div class="demo" style="margin-top:12px">
+      <button class="btn" id="boom">Отчёт дня готов 🎉</button>
+      <span style="color:var(--mute);font-size:15px">так будет ощущаться награда</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🧰 Навыки уже установлены</h2>
+  <p class="lead">Работают в этой папке. Напиши команду, и я делаю по готовым правилам.</p>
+  <div class="skills">
+    <div class="card"><div class="ico">🎨</div><h3><span class="cmd">/dizajn-new-me</span></h3><p>12 правил из топ-10, цвета и шрифты New Me, схемы экранов, чек-лист перед сборкой APK.</p></div>
+    <div class="card"><div class="ico">✨</div><h3><span class="cmd">/mikroanimacii</span></h3><p>Готовый код: конфетти, кольца, серия, пульс дня, появление карточек, вибрация. Без библиотек, работает офлайн.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="next">
+    <h2>Что дальше?</h2>
+    <p>Скажи «внедряй», и я начну с первых трёх шагов: награда, серия, кольца. Соберу новую версию APK.</p>
+  </div>
+</section>
+
+<script>
+var apps=[
+["🦉","Duolingo","Серия дней, награда за каждый шаг, заморозка серии","Огонёк серии и конфетти за день"],
+["🧘","Headspace","Мягкие формы, один шаг на экран","Онбординг по одному вопросу"],
+["🌌","Calm","Атмосферные градиенты, плавное появление","Экран аффирмации как «небо»"],
+["🐣","Finch","Питомец растёт от привычек, никакого стыда","Росток растёт вместе с уровнем"],
+["🌸","Flo","Спокойная женская палитра, карточка «для тебя»","Карточка «Сегодня для тебя»"],
+["☀️","Fabulous","Путь из маленьких шагов, утренний ритуал","Дорожка 21 дня"],
+["🎧","Spotify Wrapped","Итоги как сторис, делиться хочется","Итог уровня для рилса"],
+["⭕","Apple Fitness","Три кольца, прогресс за секунду","Кольца дня в «Сегодня»"],
+["🏡","Airbnb","Воздух, крупные фото, ясная сетка","Карточки брендов-партнёров"],
+["🏃","Strava","Достижения, вызовы, сообщество","Значки и общий челлендж (позже)"]
+];
+var box=document.getElementById('apps');
+apps.forEach(function(a,i){
+  var d=document.createElement('div');d.className='card rise';d.style.setProperty('--i',i);
+  d.innerHTML='<div class="ico">'+a[0]+'</div><h3>'+(i+1)+'. '+a[1]+'</h3><p>'+a[2]+'</p><div class="steal"><b>Берём:</b> '+a[3]+'</div>';
+  box.appendChild(d);
+});
+setTimeout(function(){
+  document.getElementById('r1').style.strokeDashoffset=264*0.25;
+  document.getElementById('r2').style.strokeDashoffset=201*0.4;
+  document.getElementById('r3').style.strokeDashoffset=138*0.55;
+},300);
+document.getElementById('boom').onclick=function(){
+  try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var c=document.createElement('canvas');
+  c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+  c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
+  var x=c.getContext('2d'),cols=['#2f9e6a','#e0a21a','#8b78d6','#f06a8a'];
+  var r=this.getBoundingClientRect();
+  var p=[];for(var i=0;i<90;i++)p.push({x:r.left+r.width/2,y:r.top,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,s:4+Math.random()*6,r:Math.random()*6,col:cols[Math.random()*4|0]});
+  var t=0;(function f(){x.clearRect(0,0,c.width,c.height);
+    p.forEach(function(q){q.vy+=.35;q.x+=q.vx;q.y+=q.vy;q.r+=.2;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.col;x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});
+    if(++t<110)requestAnimationFrame(f);else c.remove()})();
+};
+</script>
+</body>
+</html>
